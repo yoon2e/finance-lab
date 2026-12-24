@@ -1,0 +1,63 @@
+.slider {
+  --track-color: var(--color-primary);
+  display: block;
+  width: 100%;
+  height: var(--spacing-button);
+  accent-color: var(--track-color);
+}
+
+.slider:enabled {
+  cursor: pointer;
+}
+
+.slider:disabled {
+  --track-color: var(--color-disabled-ink);
+}
+
+/* 고대비 모드에서는 운영체제의 기본 슬라이더를 유지한다. */
+@media (forced-colors: none) {
+  .slider {
+    appearance: none;
+    background: transparent;
+  }
+
+  .slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--track-color) var(--progress),
+      var(--color-border) var(--progress)
+    );
+  }
+
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    background: var(--color-surface);
+    border: 2px solid var(--track-color);
+    border-radius: 50%;
+  }
+
+  .slider::-moz-range-track,
+  .slider::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-border);
+  }
+
+  .slider::-moz-range-progress {
+    background: var(--track-color);
+  }
+
+  .slider::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    background: var(--color-surface);
+    border: 2px solid var(--track-color);
+    border-radius: 50%;
+  }
+}

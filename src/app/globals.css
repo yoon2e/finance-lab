@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+
+/* Finance Lab · 05-design-system.md 및 SVG 공통 시안 */
+@theme static {
+  --font-sans:
+    'Pretendard Variable', Pretendard, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+  /* 기본 색상 */
+  --color-brand-dark: #153e35;
+  --color-primary: #176b55;
+  --color-page: #f4f7f6;
+  --color-surface: #ffffff;
+  --color-ink: #203732;
+  --color-muted: #627670;
+  --color-muted-strong: #5c706a;
+  --color-border: #dce6e2;
+  --color-selected: #eaf4ef;
+  --color-error: #b64d40;
+
+  /* 입력 및 버튼 상태 */
+  --color-primary-hover: #115844;
+  --color-primary-pressed: #0f4839;
+  --color-focus: #647e9e;
+  --color-disabled: #e9efea;
+  --color-disabled-ink: #82948c;
+
+  /* 배너, 배지, 안내 및 오류 */
+  --color-brand-panel: #205044;
+  --color-brand-copy: #dcede5;
+  --color-brand-muted: #bdd7cc;
+  --color-brand-action: #e4f4ec;
+  --color-highlight: #d9efe5;
+  --color-info-soft: #e9eff3;
+  --color-warning: #7d561a;
+  --color-warning-soft: #fff1d8;
+  --color-error-ink: #974a3e;
+  --color-error-soft: #f8e9e6;
+
+  /* 차트에서는 var(--color-chart-...)를 그대로 사용한다. */
+  --color-chart-green: var(--color-primary);
+  --color-chart-blue: #647e9e;
+  --color-chart-gold: #d6a55b;
+  --color-chart-purple: #8975a6;
+  --color-chart-red: #c7796d;
+  --color-chart-principal: #9bb4aa;
+
+  /* 기본 간격 4px. p-4 = 16px, gap-6 = 24px */
+  --spacing: 0.25rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --container-content: 69rem;
+  --spacing-sidebar: 15.5rem;
+  --spacing-header: 4.125rem;
+  --spacing-mobile-header: 4rem;
+  --spacing-button: 2.75rem;
+  --spacing-field: 2.8125rem;
+
+  --radius-field: 9px;
+  --radius-button: 10px;
+  --radius-metric: 12px;
+  --radius-concept: 13px;
+  --radius-reflection: 14px;
+  --radius-lesson: 15px;
+  --radius-card: 16px;
+  --radius-hero: 20px;
+}
+
+@layer base {
+  :root {
+    --header-height: var(--spacing-mobile-header);
+    --gutter-start: 1rem;
+    --gutter-end: 1rem;
+  }
+
+  @media (width >= 48rem) {
+    :root {
+      --gutter-start: 1.5rem;
+      --gutter-end: 1.5rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --header-height: var(--spacing-header);
+      --gutter-start: 2.375rem;
+      --gutter-end: 3.125rem;
+    }
+  }
+
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  :where(button:enabled, [role='button']:not([aria-disabled='true']), select:enabled) {
+    cursor: pointer;
+  }
+
+  :where(button, input, select, textarea):disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-highlight);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* 사이드바를 제외한 본문 영역 안에 한 번만 사용한다. */
+  .lab-content {
+    width: 100%;
+    max-width: calc(var(--container-content) + var(--gutter-start) + var(--gutter-end));
+    min-width: 0;
+    margin-inline: auto;
+    padding-inline: var(--gutter-start) var(--gutter-end);
+  }
+
+  .type-hero,
+  .type-page,
+  .type-section,
+  .type-card {
+    text-wrap: balance;
+    line-height: 1.3;
+  }
+
+  .type-hero {
+    font-size: clamp(1.75rem, 1.375rem + 1.5vw, 2.4375rem);
+    font-weight: 760;
+    line-height: 1.26;
+  }
+
+  .type-page {
+    font-size: clamp(1.625rem, 1.375rem + 1.25vw, 2.25rem);
+    font-weight: 750;
+  }
+
+  .type-section {
+    font-size: clamp(1.25rem, 1.125rem + 0.625vw, 1.5rem);
+    font-weight: 730;
+  }
+
+  .type-card {
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .type-body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .type-caption {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .type-metric {
+    font-size: clamp(1.5rem, 1.375rem + 0.5vw, 1.8125rem);
+    font-weight: 750;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 금액과 단위를 함께 줄바꿈하되, 화면보다 긴 값은 내부 줄바꿈을 허용한다. */
+  .amount {
+    display: inline-block;
+    max-width: 100%;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+}
